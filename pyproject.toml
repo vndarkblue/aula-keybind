@@ -63,8 +63,12 @@ include = [
     "src/aula_keybind/**",
     "tests/**",
     "docs/**",
+    "tools/**",
     "README.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
     "LICENSE",
+    "pyinstaller_entry.py",
     "pyproject.toml",
 ]
 

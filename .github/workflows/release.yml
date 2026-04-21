@@ -45,9 +45,10 @@ jobs:
         run: |
           SEP="${{ runner.os == 'Windows' && ';' || ':' }}"
           pyinstaller --onefile --name "${{ matrix.pyinstaller_name }}" --clean \
+            --collect-all hid \
             --add-data "src/aula_keybind/templates/factory-base.bin${SEP}aula_keybind/templates" \
             --add-data "src/aula_keybind/templates/factory-fn.bin${SEP}aula_keybind/templates" \
-            src/aula_keybind/__main__.py
+            pyinstaller_entry.py
         shell: bash
 
       - name: Smoke test binary (Linux)
