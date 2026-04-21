@@ -1,0 +1,73 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aula-keybind"
+version = "0.2.0"
+description = "Remap Fn-layer and base-layer keys on AULA F87 keyboards over USB HID"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [{ name = "aula-keybind contributors" }]
+keywords = ["aula", "keyboard", "hid", "remap", "keybind", "f87", "f75"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: System :: Hardware :: Hardware Drivers",
+    "Topic :: Utilities",
+]
+dependencies = [
+    # cython-hidapi (installs a precompiled binary on Windows; needs
+    # ``libhidapi`` on Linux). Do NOT also install the `hid` package
+    # from PyPI — that's pyhidapi and it shadows this import.
+    "hidapi>=0.14.0",
+]
+
+[project.optional-dependencies]
+capture = [
+    # tshark is an external binary; we only need the Python bits here.
+]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "pyinstaller>=6.0",
+]
+
+[project.scripts]
+aula-keybind = "aula_keybind.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/vndarkblue/aula-keybind"
+Issues = "https://github.com/vndarkblue/aula-keybind/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aula_keybind"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/aula_keybind/templates/factory-base.bin" = "aula_keybind/templates/factory-base.bin"
+"src/aula_keybind/templates/factory-fn.bin" = "aula_keybind/templates/factory-fn.bin"
+"src/aula_keybind/py.typed" = "aula_keybind/py.typed"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/aula_keybind/**",
+    "tests/**",
+    "docs/**",
+    "README.md",
+    "LICENSE",
+    "pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"

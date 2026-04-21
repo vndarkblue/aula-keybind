@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+*.egg
+
+# PyInstaller
+*.spec
+pyinstaller-build/
+
+# Test / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Capture working files (but keep the reference setreport.bin in templates/)
+captures/*.pcapng
+captures/*.setreport.bin
+captures/*.setreport.hex
+!captures/README.md
