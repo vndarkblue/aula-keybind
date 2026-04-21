@@ -26,7 +26,9 @@ All notable changes to `aula-keybind` are documented here. The format follows [K
 - Version is now single-sourced from package metadata via `importlib.metadata`.
 - Bumped `__version__` -> `0.2.0`.
 
-## [0.1.0] — 2026-04
+## 0.1.0 — 2026-04 (pre-public, never tagged)
+
+Development milestone bundled into the initial public commit alongside v0.2.0. Kept here as historical context; there is no `v0.1.0` tag or release.
 
 ### Added
 - Initial CLI: `scan`, `bind set`, `bind reset`, `bind read`, `bind write`, `bind list-keys`, `bind list-outputs`, `bind discover`, `install-udev`.
@@ -39,4 +41,3 @@ All notable changes to `aula-keybind` are documented here. The format follows [K
 
 [Unreleased]: https://github.com/vndarkblue/aula-keybind/compare/v0.2.0...HEAD
 [0.2.0]: https://github.com/vndarkblue/aula-keybind/releases/tag/v0.2.0
-[0.1.0]: https://github.com/vndarkblue/aula-keybind/releases/tag/v0.1.0
